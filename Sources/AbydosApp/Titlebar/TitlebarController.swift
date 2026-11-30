@@ -214,6 +214,11 @@ final class TitlebarController: NSObject, NSToolbarDelegate {
 
 	private var titlebarStatus: TitlebarStatus?
 
+	/// The double-click AppKit stopped answering in part of the strip.
+	private var doubleClick: TitlebarDoubleClick?
+
+	func stopWatching() { doubleClick?.stop() }
+
 	var capsule: TitlebarCapsule!
 
 	private var subprojectPill: SubprojectPillButton!
@@ -275,6 +280,7 @@ final class TitlebarController: NSObject, NSToolbarDelegate {
 		status.isHidden = true
 		backdrop.addSubview(status)
 		titlebarStatus = status
+		if let window { doubleClick = TitlebarDoubleClick(window: window) }
 	}
 
 	/// Puts the message just left of the run control, in the room between it

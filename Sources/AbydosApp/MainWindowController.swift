@@ -717,6 +717,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSMenuIt
 	}
 
 	func windowWillClose(_ notification: Notification) {
+		titlebar.stopWatching()
 		rememberOpenEditors()
 		bottomPanel.shutdown()
 		editor.windowWillClose()
